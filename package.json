@@ -1,0 +1,9 @@
+{
+  "name": "clipforge",
+  "private": true,
+  "description": "Preview entry point for the ClipForge FastAPI app.",
+  "scripts": {
+    "dev": "python3 -m uvicorn clipforge.web.app:app --host 0.0.0.0 --port ${PORT:-3000}",
+    "start": "python3 -m uvicorn clipforge.web.app:app --host 0.0.0.0 --port ${PORT:-3000}"
+  }
+}

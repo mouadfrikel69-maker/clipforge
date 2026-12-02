@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipForge</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span> ClipForge</div>
+  <div class="tag">runs on your machine</div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="make-title">
+    <h1 id="make-title">Paste a link. Get clips.</h1>
+    <p class="sub">A long video goes in; short vertical clips with burned-in captions come out. Nothing leaves your computer.</p>
+
+    <form id="make-form">
+      <label class="field wide">
+        <span>Video link or local file path</span>
+        <input id="source" name="source" type="text" autocomplete="off" spellcheck="false"
+               placeholder="https://www.youtube.com/watch?v=...  or  C:\Videos\talk.mp4" required>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Clips</span>
+          <input id="count" type="number" value="5" min="1" max="20">
+        </label>
+        <label class="field">
+          <span>Min seconds</span>
+          <input id="min_seconds" type="number" value="15" min="5" max="59">
+        </label>
+        <label class="field">
+          <span>Max seconds</span>
+          <input id="max_seconds" type="number" value="60" min="6" max="60">
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <select id="model">
+            <option value="tiny">tiny · fastest</option>
+            <option value="base">base</option>
+            <option value="small" selected>small · balanced</option>
+            <option value="medium">medium · better</option>
+            <option value="large-v3">large-v3 · best, slow on CPU</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Language</span>
+          <select id="language">
+            <option value="">auto-detect</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="es">Spanish</option>
+            <option value="pt">Portuguese</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ar">Arabic</option>
+            <option value="id">Indonesian</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row toggles">
+        <label class="switch"><input id="vertical" type="checkbox" checked><span>Vertical 9:16</span></label>
+        <label class="switch"><input id="captions" type="checkbox" checked><span>Burned-in captions</span></label>
+        <label class="switch"><input id="crop_mode" type="checkbox" checked><span>Blurred background (off = hard crop)</span></label>
+      </div>
+
+      <button id="go" type="submit">Make clips</button>
+    </form>
+
+    <div id="progress" class="progress hidden" aria-live="polite">
+      <div class="bar"><div id="bar-fill"></div></div>
+      <div class="meta"><span id="progress-msg">Starting</span><span id="progress-pct">0%</span></div>
+    </div>
+    <div id="error" class="error hidden" role="alert"></div>
+  </section>
+
+  <section id="results" class="results" aria-live="polite"></section>
+  <section id="history" class="history hidden" aria-labelledby="history-title">
+    <h2 id="history-title">Earlier runs</h2>
+    <div id="history-list" class="history-list"></div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
