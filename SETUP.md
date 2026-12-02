@@ -24,18 +24,24 @@ Pick one route.
 
 In the ML AI Code desktop app, switch this chat from the cloud computer to **This PC**, then ask for the project again. The files are created directly on your computer and you skip Step 2's download.
 
-**Route B — push to GitHub and clone**
+**Route B — clone from GitHub**
 
-1. In the app, use **Push to GitHub** on this project.
-2. On your PC, install [Git](https://git-scm.com/downloads) if you do not have it.
-3. Open a terminal (Windows: search "PowerShell") and run:
+1. On your PC, install [Git](https://git-scm.com/downloads) if you do not have it.
+2. Open PowerShell and create the folder, then clone into it:
 
-```bash
-git clone https://github.com/YOUR-NAME/YOUR-REPO.git
-cd YOUR-REPO
+```powershell
+mkdir C:\Users\qweer\Documents\clipforg -Force
+cd C:\Users\qweer\Documents\clipforg
+git clone https://github.com/mouadfrikel69-maker/clipforge.git .
 ```
 
-You should now see a folder containing `clipforge/`, `start.bat`, `start.sh` and `README.md`.
+3. Check the contents:
+
+```powershell
+dir
+```
+
+You should see `clipforge\`, `start.bat`, `start.sh`, `requirements.txt`, `README.md` and `SETUP.md`.
 
 ---
 
